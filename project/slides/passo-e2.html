@@ -1,10 +1,9 @@
 <section id="passo-e2">
 <div class="head rise"><div class="eyebrow"><div class="sq"></div><p class="lbl">05 · Passo E · 2 de 2</p></div><h2 class="t">Ver <b>fora do Remix</b></h2></div>
-<div class="g2" style="gap:48px">
-<div class="frame fragment" style="gap:14px"><p class="ct">Etherscan</p><p class="cx" style="color:var(--ice)">sepolia.etherscan.io → buscar o endereço do contrato</p><p class="cx">Esperado: o deploy e um mint por membro</p></div>
-<div class="frame cy fragment" style="gap:14px"><p class="ct">MetaMask</p><p class="cx" style="color:var(--ice)">NFTs → Importar NFT → endereço do contrato + ID</p><p class="cx">Esperado: o certificado na carteira do membro</p></div>
+<div class="row" style="gap:56px;align-items:flex-start">
+<div class="col" style="width:900px;gap:16px"><img src="/_blob/e3bade58988247f116a2a24bdcfc08bb" data-video="/_blob/a66114e6dc2dea2a5cbb88d052465383" alt="Etherscan Sepolia: eventos do contrato, Transfer de 0x0 para a carteira e Locked(0)" style="width:900px;height:506px;flex:none;object-fit:contain;background:#000;border:1px solid var(--hair-2);border-radius:14px"><p class="cx">Etherscan: buscar o endereço do contrato → Events. Esperado: Transfer de 0x000… para o membro e Locked.</p></div>
+<div class="frame cy grow" style="gap:14px"><p class="ct">MetaMask</p><p class="cx" style="color:var(--ice)">NFTs → Importar NFT → endereço do contrato + ID</p><p class="cx">Depois de Salvar, trocar o filtro “All default networks” para Sepolia</p><p class="cx">“Enviar” desligado não é a trava: a MetaMask só não envia esse tipo de NFT</p></div>
 </div>
-<p class="lede fragment">A MetaMask não detecta NFT na Sepolia sozinha. Por isso a importação manual.</p>
 <div class="foot"><p class="fl">Finance ESPM · Challenger de Cripto</p><div class="where"><div class="pg"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d on"></div><div class="d"></div></div><p class="fl">05 · Prática</p></div></div>
-<aside>Não testado: se a MetaMask e o Etherscan mostram a imagem do NFT na Sepolia. O link ipfs.io sempre mostra; usar como plano B na hora de mostrar a arte.</aside>
+<aside>No Etherscan, o nome do método pode aparecer diferente de safeMint e o total máximo como 0 CERT; ignorar. O que prova a emissão é o evento Transfer saindo de 0x000…. A MetaMask não detecta NFT na Sepolia sozinha, por isso a importação; e o filtro padrão esconde redes de teste. A prova da trava é o passo anterior, não o botão Enviar desligado. Não testado ainda: a imagem do NFT na MetaMask (aguarda o JSON real no Pinata). O link ipfs.io sempre mostra a arte; usar como plano B.</aside>
 </section>

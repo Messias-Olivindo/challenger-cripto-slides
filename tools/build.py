@@ -16,6 +16,13 @@ def icon(m):
     return (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{style};flex:none">{body}</svg>')
 
+BLOBS = json.loads((root / "tools/blobs.json").read_text())  # id do asset no artifact -> arquivo em media/
+
+def clip(m):
+    still, vid, alt, style = m.groups()
+    return (f'<video src="media/{BLOBS[vid]}" poster="media/{BLOBS[still]}" aria-label="{alt}" '
+            f'autoplay muted loop playsinline preload="metadata" style="{style}"></video>')
+
 def shape(m):
     kind, style = m.group(1), m.group(2)
     cls = {"arrow-right": "shp-arrow", "line": "shp-line"}[kind]
@@ -26,6 +33,8 @@ for sid in deck["order"]:
     html = (root / f"project/slides/{sid}.html").read_text()
     html = re.sub(r'<x-icon name="([^"]+)" style="([^"]*)"></x-icon>', icon, html)
     html = re.sub(r'<x-shape kind="([^"]+)" style="([^"]*)"></x-shape>', shape, html)
+    html = re.sub(r'<img src="/_blob/(\w+)" data-video="/_blob/(\w+)" alt="([^"]*)" style="([^"]*)">', clip, html)
+    assert "_blob" not in html, f"asset sem arquivo local em {sid}: incluir em tools/blobs.json"
     assert "<x-" not in html, f"elemento x- sem tradução em {sid}"
     slides.append(html.strip())
 

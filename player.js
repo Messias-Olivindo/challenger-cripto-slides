@@ -26,6 +26,7 @@
   function render() {
     slides.forEach((s, i) => s.classList.toggle('cur', i === cur));
     groups[cur].forEach((g, i) => g.forEach(el => el.classList.toggle('visible', i < step)));
+    slides.forEach((s, i) => s.querySelectorAll('video').forEach(v => i === cur ? v.play().catch(() => {}) : v.pause()));
     const aside = slides[cur].querySelector('aside');
     notes.textContent = aside ? aside.textContent : '';
     history.replaceState(null, '', `#/${cur + 1}`);
