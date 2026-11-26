@@ -1,0 +1,27 @@
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none}
+#deck>section.cur{display:flex}
+#deck>section>aside{display:none}
+
+/* formas que no app eram x-shape */
+.shp-arrow{clip-path:polygon(0 32%,62% 32%,62% 0,100% 50%,62% 100%,62% 68%,0 68%)}
+
+/* notas do apresentador: tecla N */
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;background:rgba(8,17,25,.96);color:#e8f1f2;
+  font:16px/1.5 'Open Sans',Arial,sans-serif;padding:16px 24px;border-top:2px solid #1b98e0;z-index:10}
+#count{position:fixed;right:12px;bottom:8px;font:12px 'Open Sans',Arial,sans-serif;color:#8a9397;opacity:0;transition:opacity .3s;z-index:11}
+#count.show{opacity:1}
+
+/* imprimir / salvar PDF: um slide por página, tudo revelado */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:none}
+  #stage{position:static;display:block}
+  #deck{transform:none!important;width:auto;height:auto}
+  #deck>section{display:flex!important;position:relative;break-after:page}
+  .fragment{opacity:1!important;transform:none!important}
+  .rise,.fadein,.popin,.tk,.lk,.er,.mesh{animation:none!important}
+  #notes,#count{display:none!important}
+}

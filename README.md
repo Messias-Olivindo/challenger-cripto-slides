@@ -1,0 +1,31 @@
+# Challenger de Cripto · slides da oficina
+
+Finance ESPM. Oficina de certificado on-chain (ERC-721 + EIP-5192) na Sepolia.
+
+Site estático, sem build no deploy: abrir `index.html`.
+
+## Teclas
+
+| tecla | ação |
+|---|---|
+| → espaço Enter | próximo item / slide |
+| ← | volta |
+| N | notas do apresentador |
+| F | tela cheia |
+| Ctrl/Cmd + P | salvar PDF (um slide por página, tudo revelado) |
+
+`#/12` na URL abre direto no slide 12.
+
+## Editar
+
+Os slides ficam em `project/slides/<id>.html`; a ordem, em `project/deck.json`. Depois de editar:
+
+```
+python3 tools/build.py
+```
+
+Isso regera o `index.html`. Commitar os dois.
+
+## Deploy
+
+Qualquer hospedagem estática serve (Vercel, Netlify, GitHub Pages): raiz do repo, sem comando de build.

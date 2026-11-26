@@ -1,0 +1,13 @@
+<section id="eip5192-codigo">
+<div class="head rise"><div class="eyebrow"><div class="sq"></div><p class="lbl">02 · EIP-5192</p></div><h2 class="t">A regra inteira <b>em uma condição</b></h2></div>
+<div class="row" style="gap:48px;align-items:flex-start">
+<p class="code rise" style="--i:1;width:1000px;font-size:26px"><span class="k">function</span> _update(to, tokenId, auth) ... {<br>&#160;&#160;&#160;&#160;address from = _ownerOf(tokenId);<br><br>&#160;&#160;&#160;&#160;<span class="k">if</span> (from != address(0) &amp;&amp; to != address(0))<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">revert</span> CertificadoIntransferivel();<br><br>&#160;&#160;&#160;&#160;...<br>}</p>
+<div class="col grow" style="gap:20px">
+<div class="panel fragment" style="gap:6px"><p class="mini">Emissão</p><p class="cx" style="color:var(--ice)">from = 0 · <b>passa</b></p></div>
+<div class="panel fragment" style="gap:6px"><p class="mini">Queima</p><p class="cx" style="color:var(--ice)">to = 0 · <b>passa</b></p></div>
+<div class="panel fragment" style="gap:6px;border-color:var(--magenta)"><p class="mini">Transferência</p><p class="cx" style="color:var(--ice)">from e to preenchidos · <b>reverte</b></p></div>
+</div>
+</div>
+<div class="foot"><p class="fl">Finance ESPM · Challenger de Cripto</p><div class="where"><div class="pg"><div class="d"></div><div class="d on"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div><p class="fl">02 · Padrões ERC</p></div></div>
+<aside>Ler a condição em voz alta: se o token já tem dono e o destino não é o endereço zero, a transação é desfeita. Um clique por caso. Contrato de referência testado localmente (Hardhat, OpenZeppelin 5.6.1): mint emite Locked, locked = true, supportsInterface reconhece 0xb45a3c0e, transferFrom e safeTransferFrom revertem com CertificadoIntransferivel, mint por quem não é dono reverte.</aside>
+</section>

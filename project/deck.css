@@ -1,0 +1,150 @@
+/* Linguagem visual do site Inteli Blockchain (Guia de Estilos 2026):
+   tinta + noite, malha em hairline, Montserrat 300 caixa-alta,
+   moldura com sombra deslocada magenta/ciano. */
+
+section :where(h1,h2,h3,h4,p,ul,ol,pre,figure){margin:0}
+section{
+  --ink:#081119;
+  --night:#13293d;
+  --panel:#0d1c2a;
+  --steel:#247ba0;
+  --signal:#1b98e0;
+  --ice:#e8f1f2;
+  --magenta:#9f0e5d;
+  --text-2:#a9b2b5;
+  --text-3:#8a9397;
+  --hair:#20292f;
+  --hair-2:#39424a;
+  --display:'Montserrat', Arial, sans-serif;
+  --body:'Open Sans', Arial, sans-serif;
+  --mono:'JetBrains Mono', 'Courier New', monospace;
+
+  counter-increment:page;
+  box-sizing:border-box;
+  padding:128px 128px 160px;
+  background:var(--ink);
+  color:var(--ice);
+  font-family:var(--body);
+  font-size:28px;
+  line-height:1.5;
+  display:flex;
+  flex-direction:column;
+  gap:56px;
+}
+.s-night{background:var(--night)}
+.s-magenta{background:var(--magenta)}
+
+/* malha de fundo */
+.mesh{position:absolute;left:0;top:0;width:1920px;height:1080px;animation:fade 1.2s ease both}
+
+/* cabeçalho de slide */
+.head{display:flex;flex-direction:column;gap:20px}
+.eyebrow{display:flex;flex-direction:row;align-items:center;gap:20px}
+.sq{width:14px;height:14px;background:var(--signal)}
+.eyebrow .lbl{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-3)}
+.t{font-family:var(--display);font-weight:300;font-size:64px;line-height:1.15;letter-spacing:.035em;text-transform:uppercase;color:var(--ice)}
+.t b{font-weight:700}
+.lede{font-size:30px;color:var(--text-2)}
+
+/* rodapé */
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;flex-direction:row;justify-content:space-between}
+.foot{align-items:center}
+.where{display:flex;flex-direction:row;gap:28px;align-items:center}
+.pg{display:flex;flex-direction:row;gap:8px;align-items:center}
+.pg .d{width:36px;height:6px;background:var(--hair-2)}
+.pg .d.on{background:var(--signal)}
+.foot .fl{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3)}
+
+/* moldura (assinatura do guia) e painel da malha */
+.frame{box-sizing:border-box;border:3px solid var(--ice);border-radius:20px;box-shadow:14px 14px 0 0 var(--magenta);background:var(--ink);padding:36px 40px;display:flex;flex-direction:column;gap:14px}
+.frame.cy{box-shadow:14px 14px 0 0 var(--signal)}
+.s-night .frame{background:var(--night)}
+.panel{box-sizing:border-box;background:var(--night);border:1px solid var(--hair-2);padding:32px 36px;display:flex;flex-direction:column;gap:12px}
+.s-night .panel{background:var(--ink)}
+
+.ct{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.08em;text-transform:uppercase;color:var(--ice)}
+.cx{font-size:26px;color:var(--text-2);line-height:1.45}
+.num{font-family:var(--display);font-weight:900;font-size:64px;line-height:1;color:var(--signal)}
+.mini{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3)}
+
+/* grades */
+.row{display:flex;flex-direction:row;gap:40px}
+.col{display:flex;flex-direction:column;gap:20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:36px}
+.grow{flex:1}
+
+/* listas */
+.bl{font-size:28px;color:var(--ice);line-height:1.5;padding-left:36px}
+.bl li{margin-top:10px}
+.ol{font-size:28px;color:var(--ice);line-height:1.45;padding-left:44px}
+.ol li{margin-top:12px}
+
+/* código */
+.code{box-sizing:border-box;background:var(--panel);border:1px solid var(--hair-2);border-left:6px solid var(--signal);padding:28px 32px;font-family:var(--mono);font-size:25px;line-height:1.55;color:var(--ice)}
+.code .k{color:#7cc4ee}
+.code .c{color:var(--text-3)}
+.code .s{color:#e7a3c8}
+.ic{color:#7cc4ee}
+
+/* rótulos */
+.pill{align-self:flex-start;font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.14em;text-transform:uppercase;padding:8px 20px;border-radius:999px;background:var(--steel);color:var(--ice)}
+.pill.mg{background:var(--magenta)}
+.pill.ice{background:var(--ice);color:var(--ink)}
+.pill.ghost{background:var(--ink);border:2px solid var(--hair-2);color:var(--text-2)}
+
+/* tabela */
+.tbl{width:1664px;font-family:var(--body);font-size:26px;color:var(--ice)}
+.tbl th{padding:14px 20px}
+.tbl tr.hd{background:var(--night)}
+
+/* movimento */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.rise{animation:rise .55s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0) * 110ms)}
+.fadein{animation:fade .6s ease both;animation-delay:calc(var(--i,0) * 110ms)}
+.popin{animation:pop .45s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0) * 110ms)}
+
+/* passos clicados pelo professor */
+.fragment{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.7,.3,1)}
+.fragment.visible{opacity:1;transform:none}
+
+/* slide 06: o token tenta sair da carteira e volta */
+@keyframes try{0%{transform:translateX(0)}45%{transform:translateX(380px)}55%{transform:translateX(330px)}100%{transform:translateX(0)}}
+.tk{animation:try 2s cubic-bezier(.4,0,.2,1) .6s both}
+.lk{animation:pop .4s cubic-bezier(.2,.7,.3,1) 1.3s both}
+.er{animation:fade .4s ease 1.6s both}
+.cmono{font-family:var(--mono);font-size:28px;color:var(--ice)}
+
+/* abertura de bloco */
+.secn{font-family:var(--display);font-weight:900;font-size:200px;line-height:1;color:var(--signal)}
+.sect{font-family:var(--display);font-weight:300;font-size:88px;line-height:1.1;letter-spacing:.03em;text-transform:uppercase;color:var(--ice)}
+
+/* frase de destaque */
+.big{font-family:var(--display);font-weight:300;font-size:40px;line-height:1.35;color:var(--ice)}
+.big b{font-weight:700}
+.body{font-size:30px;line-height:1.45;color:var(--ice)}
+
+/* passo numerado */
+.stp{display:flex;flex-direction:row;gap:28px;align-items:flex-start}
+.stp .n{flex:none;width:56px;height:56px;border-radius:28px;background:var(--steel);display:flex;align-items:center;justify-content:center}
+.stp .nt{font-family:var(--display);font-weight:700;font-size:26px;color:var(--ice);line-height:1}
+.stp .tx{font-size:30px;line-height:1.4;color:var(--ice);padding-top:6px}
+.stp .sub{font-size:26px;line-height:1.4;color:var(--text-2)}
+
+/* tela simulada */
+.mock{box-sizing:border-box;background:var(--panel);border:1px solid var(--hair-2);border-radius:14px;padding:28px 32px;display:flex;flex-direction:column;gap:18px}
+.s-night .mock{background:var(--ink)}
+.mbar{display:flex;flex-direction:row;gap:10px;align-items:center}
+.mdot{width:14px;height:14px;border-radius:7px;background:var(--hair-2)}
+.fld{display:flex;flex-direction:column;gap:6px}
+.flb{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.fin{box-sizing:border-box;border:2px solid var(--hair-2);border-radius:8px;padding:8px 16px;font-family:var(--mono);font-size:25px;color:var(--ice);background:var(--ink)}
+.s-night .fin{background:var(--night)}
+.btn{align-self:flex-start;border-radius:8px;padding:10px 24px;font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.1em;text-transform:uppercase;background:#c8792a;color:var(--ink)}
+.chk{display:flex;flex-direction:row;gap:18px;align-items:center}
+.box{box-sizing:border-box;flex:none;width:34px;height:34px;border:2px solid var(--hair-2);border-radius:4px}
+.box.on{background:var(--signal);border-color:var(--signal)}
+.cid{font-family:var(--mono);font-size:26px;color:#7cc4ee}

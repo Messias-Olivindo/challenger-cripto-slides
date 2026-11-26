@@ -1,0 +1,23 @@
+<section id="passo-d3">
+<div class="head rise"><div class="eyebrow"><div class="sq"></div><p class="lbl">05 · Passo D · 3 de 3 · um por membro</p></div><h2 class="t">Remix: <b>emitir o certificado</b></h2></div>
+<div class="row" style="gap:56px;align-items:flex-start">
+<div class="col" style="width:800px;gap:26px">
+<div class="stp"><div class="n"><p class="nt">1</p></div><p class="tx">Em Deployed Contracts, abrir safeMint</p></div>
+<div class="stp"><div class="n"><p class="nt">2</p></div><p class="tx">to = endereço do membro</p></div>
+<div class="stp"><div class="n"><p class="nt">3</p></div><div class="col" style="gap:4px"><p class="tx">uri = ipfs:// + CID do JSON</p><p class="sub">não o CID da arte</p></div></div>
+<div class="stp"><div class="n"><p class="nt">4</p></div><p class="tx">transact → confirmar na MetaMask</p></div>
+<div class="stp"><div class="n"><p class="nt">5</p></div><p class="tx">Repetir para cada membro</p></div>
+</div>
+<div class="col grow" style="gap:32px">
+<div class="mock" style="gap:16px">
+<p class="flb">safeMint</p>
+<div class="fld"><p class="flb">to</p><div class="fin" style="min-height:58px"><p style="font-family:var(--mono);font-size:24px;color:var(--ice)">0x… do membro</p></div></div>
+<div class="fld"><p class="flb">uri</p><div class="fin" style="min-height:58px"><p style="font-family:var(--mono);font-size:24px;color:#7cc4ee">ipfs://bafy…json</p></div></div>
+<p class="btn">transact</p>
+</div>
+<div class="row" style="gap:16px;align-items:center"><p class="pill" style="white-space:nowrap">token 0</p><p class="pill" style="white-space:nowrap">token 1</p><p class="pill" style="white-space:nowrap">token 2</p><p class="cx">um por membro, em ordem</p></div>
+</div>
+</div>
+<div class="foot"><p class="fl">Finance ESPM · Challenger de Cripto</p><div class="where"><div class="pg"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d on"></div><div class="d"></div></div><p class="fl">05 · Prática</p></div></div>
+<aside>Os IDs saem em ordem: o primeiro membro recebe o token 0, o segundo o 1, e assim por diante. Quem emite é sempre a carteira da equipe (dona do contrato); outra carteira recebe OwnableUnauthorizedAccount.</aside>
+</section>
