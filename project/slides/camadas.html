@@ -1,0 +1,13 @@
+<section id="camadas" class="s-night">
+<div class="head rise"><div class="eyebrow"><div class="sq"></div><p class="lbl">05 · Construção e emissão</p></div><h2 class="t">Três camadas, <b>uma prova</b></h2></div>
+<div class="row" style="align-items:stretch;gap:14px">
+<div class="frame grow" style="padding:28px 26px;gap:10px"><p class="num">1</p><p class="ct">Contrato (Sepolia)</p><p class="mini" style="color:var(--ice)">a prova</p><p class="cx">O dono do token e o link tokenURI ficam na blockchain e não dependem de leitor.</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 10px"><p class="cmono" style="font-size:20px">tokenURI</p><x-shape kind="arrow-right" style="width:44px;height:26px;background:var(--signal)"></x-shape></div>
+<div class="frame grow" style="padding:28px 26px;gap:10px"><p class="num">2</p><p class="ct">Arquivos (IPFS)</p><p class="mini" style="color:var(--ice)">o conteúdo</p><p class="cx">O JSON do certificado e a arte em PNG, achados pelo CID e guardados no Pinata.</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 10px"><p class="cmono" style="font-size:20px">gateway</p><x-shape kind="arrow-right" style="width:44px;height:26px;background:var(--signal)"></x-shape></div>
+<div class="frame grow" style="padding:28px 26px;gap:10px;border-color:var(--magenta)"><p class="num">3</p><p class="ct">Leitores (MetaMask, Etherscan)</p><p class="mini" style="color:var(--ice)">a vitrine</p><p class="cx">Seguem o link e desenham a imagem. Podem falhar por causa do gateway ou da rede.</p></div>
+</div>
+<p class="lede">Camadas 1 e 2 certas = certificado certo, mesmo sem imagem na MetaMask</p>
+<div class="foot"><p class="fl">Finance ESPM · Challenger de Cripto</p><div class="where"><div class="pg"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d on"></div><div class="d"></div></div><p class="fl">05 · Prática</p></div></div>
+<aside>1 minuto. A prova do certificado é o contrato: dono e tokenURI estão na blockchain. A imagem é bônus, porque depende do leitor e da rede. Por isso o passo E confere o Remix (ownerOf e tokenURI) e o navegador (JSON e arte pelo gateway) antes da MetaMask.</aside>
+</section>
