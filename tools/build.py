@@ -1,9 +1,12 @@
 # Gera index.html a partir de project/deck.json + project/slides/*.html.
-# Rodar da raiz do repo: python3 tools/build.py
-import json, re, pathlib
+# Rodar da raiz do repo: python3 tools/build.py [deck.json saida.html]
+# Sem argumentos: project/deck.json -> index.html.
+import json, re, pathlib, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
-deck = json.loads((root / "project/deck.json").read_text())
+deck_path = sys.argv[1] if len(sys.argv) > 1 else "project/deck.json"
+out_name = sys.argv[2] if len(sys.argv) > 2 else "index.html"
+deck = json.loads((root / deck_path).read_text())
 
 ICONS = {
     "CheckCircle": '<circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/>',
@@ -40,5 +43,5 @@ for sid in deck["order"]:
 
 tpl = (root / "tools/index.tpl.html").read_text()
 out = tpl.replace("{{TITLE}}", deck["title"]).replace("{{SLIDES}}", "\n".join(slides))
-(root / "index.html").write_text(out)
-print(f"index.html: {len(slides)} slides")
+(root / out_name).write_text(out)
+print(f"{out_name}: {len(slides)} slides")
