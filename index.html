@@ -384,18 +384,17 @@
 <section id="pre-aula">
 <div class="head rise"><div class="eyebrow"><div class="sq"></div><p class="lbl">04 · Antes da prática</p></div><h2 class="t">Checklist <b>de cada equipe</b></h2></div>
 <div class="row" style="gap:56px;align-items:flex-start">
-<div class="col" style="width:820px;gap:22px">
+<div class="col" style="width:820px;gap:14px">
 <div class="row" style="gap:20px;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:var(--signal);flex:none"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><p>Um notebook por equipe com a MetaMask instalada</p></div>
 <div class="row" style="gap:20px;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:var(--signal);flex:none"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><p>Sepolia visível: Tokens → All networks → Manage networks → Mostrar redes de teste (fim da lista)</p></div>
 <div class="row" style="gap:20px;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:var(--signal);flex:none"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><p>0,05 SepoliaETH na carteira, pelo faucet do Google Cloud</p></div>
 <div class="row" style="gap:20px;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:var(--signal);flex:none"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><p>Conta no Pinata (plano gratuito)</p></div>
 <div class="row" style="gap:20px;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:var(--signal);flex:none"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><p>Arte do certificado em PNG, sem dado pessoal</p></div>
 <div class="row" style="gap:20px;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:var(--signal);flex:none"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><p>Endereço de cada membro, para receber o certificado</p></div>
+<div class="frame cy" style="padding:14px 28px;gap:0;align-self:stretch;margin-top:8px"><p class="mini">Faucet</p><p class="ct" style="font-size:26px">Google Cloud Web3</p><p class="cx" style="font-size:24px">Login com conta Google → colar o endereço → Get 0.05 Sepolia ETH. Um pedido cobre o deploy (~0,025) e os certificados.</p><p class="ct" style="margin-top:2px;font-size:26px">Template</p><p class="cx" style="font-size:24px">certificado.json pronto para editar</p></div>
 </div>
-<div class="col grow" style="gap:12px">
+<div class="col grow">
 <video src="media/faucet.mp4" poster="media/faucet.jpg" aria-label="Gravação do faucet do Google Cloud Web3: escolher Sepolia, colar o endereço e pedir 0,05 SepoliaETH" autoplay muted loop playsinline preload="metadata" style="width:780px;height:439px;flex:none;object-fit:contain;background:#000;border:1px solid var(--hair-2);border-radius:14px"></video>
-<p class="cx" style="font-size:26px">Um pedido de 0,05 cobre o deploy (~0,025) e os certificados.</p>
-<p class="cx" style="font-size:26px">Template: certificado.json pronto para editar</p>
 </div>
 </div>
 <div class="foot"><p class="fl">Finance ESPM · Challenger de Cripto</p><div class="where"><div class="pg"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d on"></div><div class="d"></div><div class="d"></div></div><p class="fl">04 · Setup</p></div></div>
@@ -434,17 +433,18 @@
 </section>
 <section id="passo-a2" class="s-night">
 <div class="head rise"><div class="eyebrow"><div class="sq"></div><p class="lbl">05 · Passo A · 2 de 3</p></div><h2 class="t">Preencher <b>o JSON</b></h2></div>
-<div class="row" style="gap:48px;align-items:flex-start">
-<div class="col" style="width:740px;gap:30px">
+<div class="row" style="gap:36px;align-items:flex-start">
+<div class="col" style="width:520px;gap:26px">
 <div class="stp fragment"><div class="n"><p class="nt">1</p></div><p class="tx">Abrir o certificado.json do material</p></div>
 <div class="stp fragment"><div class="n"><p class="nt">2</p></div><div class="col" style="gap:4px"><p class="tx">Em image, colar o CID da arte</p><p class="sub">com ipfs:// na frente</p></div></div>
 <div class="stp fragment"><div class="n"><p class="nt">3</p></div><div class="col" style="gap:4px"><p class="tx">Trocar a data e o identificador</p><p class="sub">EQ3-01 = equipe 3, membro 1</p></div></div>
 <div class="stp fragment"><div class="n"><p class="nt">4</p></div><p class="tx">Salvar sem mudar o resto</p></div>
 </div>
-<video src="media/pinata-a2.mp4" poster="media/pinata-a2.jpg" aria-label="Certificado.json aberto, com o campo image preenchido com ipfs:// e o CID da arte" autoplay muted loop playsinline preload="metadata" style="width:808px;height:455px;flex:none;object-fit:contain;background:#000;border:1px solid var(--hair-2);border-radius:14px"></video>
+<p class="code rise" style="--i:1;font-size:21px;flex:none">{<br>&#160;&#160;<span class="s">"name"</span>: "Certificado Trilha de Cripto",<br>&#160;&#160;<span class="s">"description"</span>: "Conclusão da trilha",<br>&#160;&#160;<span class="s">"image"</span>: <span class="k">"ipfs://&lt;CID_DA_ARTE&gt;"</span>,<br>&#160;&#160;<span class="s">"attributes"</span>: [<br>&#160;&#160;&#160;&#160;{"trait_type":"Emissor",<br>&#160;&#160;&#160;&#160;&#160;"value":"Finance ESPM"},<br>&#160;&#160;&#160;&#160;{"trait_type":"Data",<br>&#160;&#160;&#160;&#160;&#160;"value":<span class="k">"&lt;AAAA-MM-DD&gt;"</span>},<br>&#160;&#160;&#160;&#160;{"trait_type":"Identificador",<br>&#160;&#160;&#160;&#160;&#160;"value":<span class="k">"&lt;EQ-01&gt;"</span>},<br>&#160;&#160;&#160;&#160;...<br>&#160;&#160;]<br>}</p>
+<video src="media/pinata-a2.mp4" poster="media/pinata-a2.jpg" aria-label="Certificado.json aberto, com o campo image preenchido com ipfs:// e o CID da arte" autoplay muted loop playsinline preload="metadata" style="width:540px;height:304px;flex:none;object-fit:contain;background:#000;border:1px solid var(--hair-2);border-radius:14px"></video>
 </div>
 <div class="foot"><p class="fl">Finance ESPM · Challenger de Cripto</p><div class="where"><div class="pg"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d on"></div><div class="d"></div></div><p class="fl">05 · Prática</p></div></div>
-<aside>O template completo do material também tem Trilha = Cripto e Transferível = Não; o slide resume com reticências. Os três campos que a equipe troca são image, Data e Identificador. Sem nome nem RA: o JSON é público e permanente.</aside>
+<aside>O template completo do material também tem Trilha = Cripto e Transferível = Não; o slide resume com reticências. Os três campos em azul são os únicos que a equipe troca. Sem nome nem RA: o JSON é público e permanente.</aside>
 </section>
 <section id="passo-a3">
 <div class="head rise"><div class="eyebrow"><div class="sq"></div><p class="lbl">05 · Passo A · 3 de 3</p></div><h2 class="t">Enviar o JSON <b>e anotar o segundo CID</b></h2></div>
