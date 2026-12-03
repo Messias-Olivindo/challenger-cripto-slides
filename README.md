@@ -26,6 +26,12 @@ python3 tools/build.py
 
 Isso regera o `index.html`. Commitar os dois.
 
+## Material
+
+`material/` guarda os arquivos que os slides de `execucao.html` pedem para usar: `certificado.json` (template do passo A2, com `<CID_DA_ARTE>`), `prompt.txt` (prompt do passo C1) e `Certificado.sol` (contrato de referência do passo C2, já testado na Sepolia). A página `material.html` mostra os três com botão Copiar e link para baixar. Endereço: https://messias-olivindo.github.io/challenger-cripto-slides/material.html
+
+Se mudar um arquivo de `material/`, atualize também o `<pre>` correspondente em `material.html`.
+
 ## Deploy
 
 Qualquer hospedagem estática serve (Vercel, Netlify, GitHub Pages): raiz do repo, sem comando de build.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Material da execução · 07/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Montserrat:wght@300;700;900&family=Open+Sans:wght@400;700&display=swap">
+<style>
+:root{--ink:#081119;--night:#13293d;--panel:#0d1c2a;--signal:#1b98e0;--ice:#e8f1f2;--magenta:#9f0e5d;--text-2:#a9b2b5;--hair-2:#39424a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--ice);font-family:'Open Sans',Arial,sans-serif;line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+h1{font-family:'Montserrat',Arial,sans-serif;font-weight:300;text-transform:uppercase;font-size:clamp(24px,6vw,40px);line-height:1.15;margin:0 0 8px}
+h1 b{font-weight:900}
+.back{color:var(--signal);font-size:16px}
+.blk{background:var(--panel);border:2px solid var(--ice);border-radius:14px;box-shadow:8px 8px 0 var(--magenta);padding:18px 18px 16px;margin:28px 8px 0 0}
+h2{font-family:'Montserrat',Arial,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:18px;margin:0 0 4px}
+.when{color:var(--text-2);margin:0 0 12px;font-size:16px}
+pre{margin:0 0 12px;padding:14px;background:var(--ink);border:1px solid var(--hair-2);border-radius:8px;font-family:'JetBrains Mono','Courier New',monospace;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;user-select:all}
+.act{display:flex;gap:16px;align-items:center}
+button{font:700 16px 'Open Sans',Arial,sans-serif;color:var(--ink);background:var(--signal);border:0;border-radius:8px;padding:12px 22px;min-height:44px}
+.act a{color:var(--signal);font-size:16px}
+</style></head><body><main>
+<h1>Material da <b>execução</b> · 07/12</h1>
+<a class="back" href="execucao.html">← voltar para os slides (execucao.html)</a>
+<section class="blk"><h2>certificado.json</h2><p class="when">Passo A2 · trocar só os campos <code>image</code>, <code>Data</code> e <code>Identificador</code></p><pre id="certificado.json">{
+  "name": "Certificado Trilha de Cripto",
+  "description": "Conclusão da trilha",
+  "image": "ipfs://&lt;CID_DA_ARTE&gt;",
+  "attributes": [
+    {"trait_type": "Emissor", "value": "Finance ESPM"},
+    {"trait_type": "Data", "value": "2026-12-07"},
+    {"trait_type": "Identificador", "value": "EQ-01"},
+    {"trait_type": "Transferível", "value": "não"}
+  ]
+}
+</pre><div class="act"><button type="button" data-t="certificado.json">Copiar</button><a href="material/certificado.json" download>baixar</a></div></section>
+<section class="blk"><h2>Prompt para a IA</h2><p class="when">Passo C1 · colar no chat junto com o código do Wizard</p><pre id="prompt.txt">Este contrato ERC-721 foi gerado no OpenZeppelin Wizard. Transforme-o em certificado intransferível seguindo a EIP-5192:
+1. adicione a interface IERC5192 (locked, Locked, Unlocked);
+2. bloqueie transferência entre carteiras, permitindo só a emissão;
+3. faça supportsInterface reconhecer 0xb45a3c0e;
+4. não altere mais nada.
+Depois explique cada mudança em português para quem não programa.
+</pre><div class="act"><button type="button" data-t="prompt.txt">Copiar</button><a href="material/prompt.txt" download>baixar</a></div></section>
+<section class="blk"><h2>Certificado.sol de referência</h2><p class="when">Passo C2 · só se o tempo estourar (já testado na Sepolia)</p><pre id="Certificado.sol">// SPDX-License-Identifier: MIT
+// Compatible with OpenZeppelin Contracts ^5.0.0
+pragma solidity ^0.8.27;
+
+import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+import {ERC721URIStorage} from "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+
+// EIP-5192: certificado intransferível (soulbound)
+interface IERC5192 {
+    event Locked(uint256 tokenId);
+    event Unlocked(uint256 tokenId);
+    function locked(uint256 tokenId) external view returns (bool);
+}
+
+contract Certificado is ERC721, ERC721URIStorage, Ownable, IERC5192 {
+    uint256 private _nextTokenId;
+
+    error CertificadoIntransferivel();
+
+    constructor(address initialOwner)
+        ERC721("Certificado", "CERT")
+        Ownable(initialOwner)
+    {}
+
+    function safeMint(address to, string memory uri) public onlyOwner returns (uint256) {
+        uint256 tokenId = _nextTokenId++;
+        _safeMint(to, tokenId);
+        _setTokenURI(tokenId, uri);
+        return tokenId;
+    }
+
+    // Todo certificado emitido nasce travado e continua travado
+    function locked(uint256 tokenId) external view returns (bool) {
+        _requireOwned(tokenId);
+        return true;
+    }
+
+    // Bloqueia transferência entre carteiras; emissão (from = 0) e queima (to = 0) continuam permitidas
+    function _update(address to, uint256 tokenId, address auth) internal override returns (address) {
+        address from = _ownerOf(tokenId);
+        if (from != address(0) &amp;&amp; to != address(0)) revert CertificadoIntransferivel();
+        address previousOwner = super._update(to, tokenId, auth);
+        if (from == address(0)) emit Locked(tokenId);
+        return previousOwner;
+    }
+
+    // The following functions are overrides required by Solidity.
+
+    function tokenURI(uint256 tokenId) public view override(ERC721, ERC721URIStorage) returns (string memory) {
+        return super.tokenURI(tokenId);
+    }
+
+    function supportsInterface(bytes4 interfaceId) public view override(ERC721, ERC721URIStorage) returns (bool) {
+        return interfaceId == type(IERC5192).interfaceId || super.supportsInterface(interfaceId);
+    }
+}
+</pre><div class="act"><button type="button" data-t="Certificado.sol">Copiar</button><a href="material/Certificado.sol" download>baixar</a></div></section>
+</main>
+<script>
+document.querySelectorAll("button[data-t]").forEach(function(b){b.onclick=function(){
+var pre=document.getElementById(b.dataset.t),old=b.textContent;
+function ok(){b.textContent="Copiado";setTimeout(function(){b.textContent=old},1500)}
+function sel(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selecionado"}
+try{navigator.clipboard.writeText(pre.textContent).then(ok,sel)}catch(e){sel()}}});
+</script></body></html>

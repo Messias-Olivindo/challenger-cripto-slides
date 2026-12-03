@@ -1,0 +1,6 @@
+Este contrato ERC-721 foi gerado no OpenZeppelin Wizard. Transforme-o em certificado intransferível seguindo a EIP-5192:
+1. adicione a interface IERC5192 (locked, Locked, Unlocked);
+2. bloqueie transferência entre carteiras, permitindo só a emissão;
+3. faça supportsInterface reconhecer 0xb45a3c0e;
+4. não altere mais nada.
+Depois explique cada mudança em português para quem não programa.
