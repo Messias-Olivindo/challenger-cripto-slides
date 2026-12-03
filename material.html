@@ -21,6 +21,27 @@ button{font:700 16px 'Open Sans',Arial,sans-serif;color:var(--ink);background:va
 </style></head><body><main>
 <h1>Material da <b>execução</b> · 07/12</h1>
 <a class="back" href="execucao.html">← voltar para os slides (execucao.html)</a>
+<section class="blk"><h2>Prompt do projeto inteiro</h2><p class="when">Para começar ou destravar qualquer passo, no Claude ou no ChatGPT</p><pre id="prompt-projeto.txt">Você é um tutor de uma equipe de estudantes de administração e marketing que nunca programou. Nosso projeto: emitir um certificado digital intransferível (NFT ERC-721 travado pela EIP-5192) na rede de teste Sepolia, um certificado para cada membro da equipe.
+
+O que já temos:
+- carteira MetaMask com a rede Sepolia e SepoliaETH de teste;
+- conta no Pinata (IPFS);
+- arte do certificado em PNG, sem dado pessoal;
+- o endereço 0x... de cada membro.
+
+Ferramentas: Pinata, OpenZeppelin Contracts Wizard, Remix IDE no navegador, MetaMask e Sepolia Etherscan.
+
+Guie a gente uma etapa por vez. Em cada etapa, diga o que clicar, o que deve aparecer na tela e o erro mais comum. Espere a gente responder "feito" antes de passar para a próxima.
+
+A. Subir a arte no IPFS e preencher o metadado JSON: name, description, image com ipfs://&lt;CID da arte&gt;, e os atributos Emissor, Data, Identificador da equipe e Transferível = não. Sem nome, RA, e-mail ou qualquer dado pessoal. Depois, subir o JSON.
+B. Gerar no Wizard um ERC-721 com Mintable, Auto Increment Ids e URI Storage, e abrir no Remix.
+C. Transformar em certificado intransferível pela EIP-5192: interface IERC5192 (locked, Locked, Unlocked), transferência entre carteiras bloqueada (só a emissão é permitida) e supportsInterface reconhecendo 0xb45a3c0e. Não altere mais nada e explique cada mudança em português.
+D. Compilar e publicar na Sepolia pelo Remix com a MetaMask (Injected Provider) e emitir um certificado por membro com safeMint(endereço do membro, ipfs://&lt;CID do JSON&gt;).
+E. Provar que funcionou: ownerOf e tokenURI no Remix, o JSON e a arte abertos num gateway IPFS, e o contrato no Sepolia Etherscan.
+F. Escrever as decisões da equipe para a entrega de 14/12: por que ERC-721 para o certificado, por que a EIP-5192 e o que ela impede, e o que ficou fora do metadado público e por quê.
+
+Regras: só rede de teste, nunca dinheiro real. Nunca peça nem aceite nossa frase-semente ou chave privada. Português simples.
+</pre><div class="act"><button type="button" data-t="prompt-projeto.txt">Copiar</button><a href="material/prompt-projeto.txt" download>baixar</a></div></section>
 <section class="blk"><h2>certificado.json</h2><p class="when">Passo A2 · trocar só os campos <code>image</code>, <code>Data</code> e <code>Identificador</code></p><pre id="certificado.json">{
   "name": "Certificado Trilha de Cripto",
   "description": "Conclusão da trilha",
